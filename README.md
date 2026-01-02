@@ -36,6 +36,46 @@ npm i
 npm run dev
 ```
 
+## Backend Setup (Optional)
+
+The backend API server for the Amazon affiliate automation engine is located in the `/backend` directory.
+
+### Prerequisites
+- PostgreSQL 14+ installed and running
+- Node.js 18+
+
+### Quick Start
+
+```sh
+# Navigate to backend directory
+cd backend
+
+# Install dependencies
+npm install
+
+# Copy environment variables
+cp .env.example .env
+# Edit .env with your configuration
+
+# Create PostgreSQL database
+sudo -u postgres psql -c "CREATE DATABASE cod_cart_affiliate;"
+sudo -u postgres psql -c "ALTER USER postgres PASSWORD 'postgres';"
+
+# Run migrations
+npm run migrate
+
+# Start backend server
+npm run dev
+```
+
+The backend server will start on `http://localhost:5000`
+
+**Available endpoints:**
+- `GET /health` - Health check
+- `GET /api/status` - Server status
+
+For detailed backend documentation, see `/backend/README.md`
+
 **Edit a file directly in GitHub**
 
 - Navigate to the desired file(s).
@@ -52,6 +92,7 @@ npm run dev
 
 ## What technologies are used for this project?
 
+### Frontend
 This project is built with:
 
 - Vite
@@ -59,6 +100,15 @@ This project is built with:
 - React
 - shadcn-ui
 - Tailwind CSS
+
+### Backend
+The backend infrastructure for the Amazon affiliate automation engine:
+
+- Node.js + Express
+- TypeScript
+- PostgreSQL + Sequelize ORM
+- Winston (logging)
+- See `/backend/README.md` for detailed documentation
 
 ## How can I deploy this project?
 
